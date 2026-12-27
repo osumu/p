@@ -190,6 +190,20 @@
             text-align: center;
             font-weight: bold;
         }
+
+        .controls button {
+            width: 60px;
+            height: 60px;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .controls button img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
     </style>
 </head>
 
@@ -279,10 +293,31 @@
     </div>
 
     <div class="controls">
-        <button onclick="setSoundMode(1)">音変更1</button>
-        <button onclick="setSoundMode(2)">音変更2</button>
-        <button onclick="setSoundMode(3)">音変更3</button>
-        <button onclick="setSoundMode(4)">音変更4</button>
+        <button onclick="setSoundMode(1)"><img
+                src="https://minecraftfaces.com/wp-content/bigfaces/big-villager-face.png" alt="音変更1"></button>
+        <button onclick="setSoundMode(2)"><img
+                src="https://i.pinimg.com/736x/74/99/b2/7499b29c229af9dcad36b64d666d2d5a.jpg" alt="音変更2"></button>
+        <button onclick="setSoundMode(3)"><img
+                src="https://static.wikia.nocookie.net/minecraft_gamepedia/images/e/e2/Block_of_Amethyst_JE3_BE1.png"
+                alt="音変更3"></button>
+        <button onclick="setSoundMode(4)"><img
+                src="https://static.wikia.nocookie.net/minecraft/images/5/58/EndPortalFrameEye.png" alt="音変更4"></button>
+        <button onclick="setSoundMode(5)"><img src="https://minecraft.wiki/images/Experience_Orb_Value_2477-32767.png"
+                alt="音変更5"></button>
+        <button onclick="setSoundMode(6)"><img src="https://fr.minecraft.wiki/images/Piston.gif" alt="音変更6"></button>
+        <button onclick="setSoundMode(7)"><img
+                src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Danghui_golden_%28pre-1996%29.svg/250px-Danghui_golden_%28pre-1996%29.svg.png"
+                alt="音変更7"></button>
+        <button onclick="setSoundMode(8)"><img src="https://free-icons.net/wp-content/uploads/2020/09/symbol016.png"
+                alt="音変更8"></button>
+        <button onclick="setSoundMode(9)"><img
+                src="https://static.wikia.nocookie.net/minecraft_gamepedia/images/d/dd/Slime_JE3_BE2.png"
+                alt="音変更9"></button>
+        <button onclick="setSoundMode(10)"><img
+                src="https://i.pinimg.com/736x/7b/4f/5f/7b4f5fb2785f755a831f3697517abe41.jpg" alt="音変更10"></button>
+        <button onclick="setSoundMode(11)"><img
+                src="https://pbs.twimg.com/media/GkNgdujbUAEA6mu?format=jpg&name=large" alt="音変更11"></button>
+
     </div>
 
     <script>
@@ -295,6 +330,7 @@
 
         async function initAudio(filename) {
             try {
+                // const response = await fetch("https://osumu.github.io/p/" + filename);
                 const response = await fetch(filename);
                 const arrayBuffer = await response.arrayBuffer();
                 baseAudioBuffer = await audioCtx.decodeAudioData(arrayBuffer);
@@ -307,19 +343,6 @@
         let semitoneOffset = 0;
         let soundMode = 1;
 
-        async function initAudio(filename) {
-            try {
-                const response = await fetch(filename);
-                const arrayBuffer = await response.arrayBuffer();
-                const audioBuffer = await audioCtx.decodeAudioData(arrayBuffer);
-
-                if (filename === currentSoundFile) {
-                    baseAudioBuffer = audioBuffer;
-                }
-            } catch (err) {
-                console.warn(`「${filename}」の読み込みに失敗しました:`, err);
-            }
-        }
 
         function setSoundMode(mode) {
             const body = document.body;
@@ -335,7 +358,7 @@
                 body.style.backgroundImage =
                     'url(https://img.game8.jp/7454960/1308672d9c0d8bffad3f8e4b43d393b9.png/show)';
 
-                brandLogo.textContent = 'ピアノ';
+                brandLogo.textContent = '村人ピアノ';
 
             } else if (mode === 2) {
                 currentSoundFile = 'ド.ogg';
@@ -344,7 +367,7 @@
                 body.style.backgroundImage =
                     'url(https://static.wikia.nocookie.net/minecraft/images/b/bc/PigNew.png/revision/latest?cb=20190830232427)';
 
-                brandLogo.textContent = 'ピアノ２';
+                brandLogo.textContent = '豚ピアノ';
 
             } else if (mode === 3) {
                 currentSoundFile = 'ソ♯.mp3';
@@ -353,7 +376,7 @@
                 body.style.backgroundImage =
                     'url(https://www.pcgamesn.com/wp-content/sites/pcgamesn/2021/06/minecraft-amethyst-geode-inside.jpg)';
 
-                brandLogo.textContent = 'ピアノ３';
+                brandLogo.textContent = 'アメジストピアノ';
             }
 
             else if (mode === 4) {
@@ -363,7 +386,73 @@
                 body.style.backgroundImage =
                     'url(https://img.game8.jp/1693733/06454297f07e919a9d0c9748db11b7fc.jpeg/show)';
 
-                brandLogo.textContent = 'ピアノ４';
+                brandLogo.textContent = 'エンドポータルピアノ';
+            }
+
+            else if (mode === 5) {
+                currentSoundFile = 'ド.wav';
+                semitoneOffset = 10;
+
+                body.style.backgroundImage =
+                    'url(https://cdn.custom-cursor.com/packs/4485/minecraft-bottle-o-enchanting-and-experience-orb-cursor-pack.png)';
+
+                brandLogo.textContent = '経験値ピアノ';
+            }
+
+            else if (mode === 6) {
+                currentSoundFile = 'ド.mp3';
+                semitoneOffset = 10;
+
+                body.style.backgroundImage =
+                    'url(https://static.wikia.nocookie.net/minecraft/images/6/62/Piston.png)';
+
+                brandLogo.textContent = 'ピストンピアノ';
+            }
+
+            else if (mode === 7) {
+                currentSoundFile = 'ド2.mp3';
+                semitoneOffset = 10;
+
+                body.style.backgroundImage =
+                    'url(https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Flag_of_the_Soviet_Union.svg/500px-Flag_of_the_Soviet_Union.svg.png)';
+
+                brandLogo.textContent = 'デェェンピアノ';
+            }
+
+            else if (mode === 8) {
+                currentSoundFile = 'ド3.mp3';
+                semitoneOffset = 10;
+
+                body.style.backgroundImage =
+                    'url(https://pbs.twimg.com/media/EDcxYRZVUAAd0Ma?format=jpg&name=large)';
+                brandLogo.textContent = '野獣ピアノ';
+            }
+
+            else if (mode === 9) {
+                currentSoundFile = 'ド4.ogg';
+                semitoneOffset = 10;
+
+                body.style.backgroundImage =
+                    'url(https://minecraft.wiki/images/thumb/Slime.gif/160px-Slime.gif)';
+                brandLogo.textContent = 'スライムピアノ';
+            }
+
+            else if (mode === 10) {
+                currentSoundFile = 'ミ.wav';
+                semitoneOffset = 3;
+
+                body.style.backgroundImage =
+                    'url(https://minecraft.wiki/images/thumb/Enderman_%28holding_TNT%29.png/225px-Enderman_%28holding_TNT%29.png)';
+                brandLogo.textContent = 'エンダーマンピアノ';
+            }
+
+            else if (mode === 11) {
+                currentSoundFile = 'シ♭.wav';
+                semitoneOffset = 0;
+
+                body.style.backgroundImage =
+                    'url(https://deliver.commons.nicovideo.jp/thumbnail/nc257816?size=l)';
+                brandLogo.textContent = 'マーモットピアノ';
             }
 
             initAudio(currentSoundFile);
