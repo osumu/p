@@ -315,9 +315,16 @@
                 alt="音変更9"></button>
         <button onclick="setSoundMode(10)"><img
                 src="https://i.pinimg.com/736x/7b/4f/5f/7b4f5fb2785f755a831f3697517abe41.jpg" alt="音変更10"></button>
-        <button onclick="setSoundMode(11)"><img
-                src="https://pbs.twimg.com/media/GkNgdujbUAEA6mu?format=jpg&name=large" alt="音変更11"></button>
-
+        <button onclick="setSoundMode(11)"><img src="https://pbs.twimg.com/media/GkNgdujbUAEA6mu?format=jpg&name=large"
+                alt="音変更11"></button>
+        <button onclick="setSoundMode(12)"><img
+                src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/windows-xp.png" alt="音変更13"></button>
+        <button onclick="setSoundMode(13)"><img
+                src="https://e7.pngegg.com/pngimages/637/860/png-clipart-computer-icons-error-icon-design-graphical-user-interface-others-miscellaneous-windows-vista.png"
+                alt="音変更13"></button>
+        <button onclick="setSoundMode(14)"><img
+                src="https://www.pngitem.com/pimgs/m/179-1793333_warning-icon-windows-xp-hd-png-download.png"
+                alt="音変更13"></button>
     </div>
 
     <script>
@@ -330,7 +337,7 @@
 
         async function initAudio(filename) {
             try {
-                // const response = await fetch("https://osumu.github.io/p/" + filename);
+                //const response = await fetch("https://osumu.github.io/p/" + filename);
                 const response = await fetch(filename);
                 const arrayBuffer = await response.arrayBuffer();
                 baseAudioBuffer = await audioCtx.decodeAudioData(arrayBuffer);
@@ -453,6 +460,34 @@
                 body.style.backgroundImage =
                     'url(https://deliver.commons.nicovideo.jp/thumbnail/nc257816?size=l)';
                 brandLogo.textContent = 'マーモットピアノ';
+            }
+
+            else if (mode === 12) {
+                currentSoundFile = 'シ♭3.wav';
+                semitoneOffset = 0;
+
+                body.style.backgroundImage =
+                    'url(https://upload.wikimedia.org/wikipedia/en/2/27/Bliss_%28Windows_XP%29.png)';
+                brandLogo.textContent = 'Windows XPピアノ';
+            }
+
+            else if (mode === 13) {
+                currentSoundFile = 'ド5.wav';
+                semitoneOffset = 10;
+
+                body.style.backgroundImage =
+                    'url(https://learn.microsoft.com/en-us/windows/win32/uxguide/images/mess-error-image2.png)';
+                brandLogo.textContent = 'Windows XP エラー ピアノ';
+            }
+
+
+            else if (mode === 14) {
+                currentSoundFile = 'シ♭2.wav';
+                semitoneOffset = 0;
+
+                body.style.backgroundImage =
+                    'url(https://static.wikia.nocookie.net/soundeffects/images/8/87/Sample_Error_Message.webp/revision/latest?cb=20261207145726)';
+                brandLogo.textContent = 'Windows XP Critical Error ピアノ';
             }
 
             initAudio(currentSoundFile);
